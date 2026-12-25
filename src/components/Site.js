@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { content, links } from "../content";
-import { art } from "./art";
+import { art, loadArt } from "./art";
 import { LiveSipu, Sipu } from "./Sipu";
 import Poster from "./Posters";
 import ContactForm from "./Contact";
@@ -23,6 +23,42 @@ const saveLang = (next) => {
   try { localStorage.setItem(KEY, next); } catch {}
   watchers.forEach((fn) => fn());
 };
+
+// The page opens once the first screen is complete, or after this long anyway.
+const MAX_WAIT = 7000;
+// Fetched in reading order after the page opens, so they are there before the reader is.
+const REST = [
+  "sipu-idle.webp", "campus.webp", "crunch-logo.webp", "boss-stack.webp", "boss-queue.webp", "boss-binary_tree.webp",
+  "sipu-run.webp", "snapfall-site.webp", "sipu-jump.webp", "junction-team.webp", "portrait.webp", "sipu-wave.webp", "sipu-win.webp",
+];
+
+function useOpening() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const start = () => live && setOpen(true);
+    const timer = setTimeout(start, MAX_WAIT);
+    Promise.all([loadArt("sipu-power.webp"), document.fonts?.ready]).then(start);
+    return () => { live = false; clearTimeout(timer); };
+  }, []);
+  useEffect(() => {
+    if (open) REST.reduce((queue, file) => queue.then(() => loadArt(file)), Promise.resolve());
+  }, [open]);
+  return open;
+}
+
+// True when every listed picture is ready, so a scene appears whole.
+function useWhole(files, open) {
+  const [whole, setWhole] = useState(false);
+  const key = files.join();
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    Promise.all(key.split(",").map(loadArt)).then(() => live && setWhole(true));
+    return () => { live = false; };
+  }, [key, open]);
+  return whole ? "whole" : "";
+}
 
 const Out = ({ href, children, ...rest }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>{children}</a>
@@ -50,6 +86,9 @@ function Medal({ place, i }) {
 export default function Site() {
   const lang = useSyncExternalStore(watchLang, readLang, () => "en");
   const story = useRef(null);
+  const open = useOpening();
+  const crunch = useWhole(["campus.webp", "crunch-logo.webp", "boss-stack.webp", "boss-queue.webp", "boss-binary_tree.webp", "sipu-run.webp"], open);
+  const snapfall = useWhole(["snapfall-site.webp"], open);
   const t = content[lang];
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
@@ -76,8 +115,9 @@ export default function Site() {
   const f = t.work.feature;
   const soon = t.work.soon;
   return (
-    <div className="reel" lang={lang}>
+    <div className={`reel ${open ? "open" : ""}`} lang={lang}>
       <div className="iris" aria-hidden="true" />
+      <div className="leader" aria-hidden="true"><i /></div>
 
       <header>
         <nav aria-label="Main">
@@ -99,7 +139,7 @@ export default function Site() {
               </p>
               <p className="free">{t.hero.free}</p>
             </div>
-            <div className="disc"><LiveSipu label={t.hero.poke} /></div>
+            <div className="disc"><LiveSipu label={t.hero.poke} open={open} /></div>
           </div>
         </section>
 
@@ -108,11 +148,11 @@ export default function Site() {
             <div className="marquee"><Lettering>{t.work.title}</Lettering></div>
 
             <article className="feature">
-              <div className="scene" role="img" aria-label={f.alt} style={{ backgroundImage: `url(${art("campus.webp")})` }}>
-                <img className="logo" src={art("crunch-logo.webp")} alt="" width="900" height="480" />
-                <img className="boss tree" src={art("boss-binary_tree.webp")} alt="" width="449" height="507" />
-                <img className="boss stack" src={art("boss-stack.webp")} alt="" width="423" height="487" />
-                <img className="boss queue" src={art("boss-queue.webp")} alt="" width="600" height="457" />
+              <div className={`scene fade ${crunch}`} role="img" aria-label={f.alt} style={crunch ? { backgroundImage: `url(${art("campus.webp")})` } : undefined}>
+                <img className="logo" src={art("crunch-logo.webp")} alt="" width="900" height="480" loading="lazy" />
+                <img className="boss tree" src={art("boss-binary_tree.webp")} alt="" width="449" height="507" loading="lazy" />
+                <img className="boss stack" src={art("boss-stack.webp")} alt="" width="423" height="487" loading="lazy" />
+                <img className="boss queue" src={art("boss-queue.webp")} alt="" width="600" height="457" loading="lazy" />
                 <Sipu loop="run" className="mirror" />
               </div>
               <div className="plate">
@@ -126,7 +166,7 @@ export default function Site() {
 
             <article className="feature next">
               <Out className="scene" href={soon.links[0][1]}>
-                <span className="window">
+                <span className={`window fade ${snapfall}`}>
                   <span className="bar">snapfall-game.vercel.app</span>
                   <img src={art("snapfall-site.webp")} alt={soon.alt} width="1200" height="717" loading="lazy" />
                 </span>
@@ -170,7 +210,7 @@ export default function Site() {
         </section>
 
         <section className="frame story" id="jobs" ref={story}>
-          <div className="pan" aria-hidden="true" style={{ backgroundImage: `url(${art("campus.webp")})` }} />
+          <div className={`pan fade ${crunch}`} aria-hidden="true" style={crunch ? { backgroundImage: `url(${art("campus.webp")})` } : undefined} />
           <div className="inner">
             <Lettering>{t.jobs.title}</Lettering>
             <Sipu loop="run" />
@@ -194,6 +234,10 @@ export default function Site() {
                 <li key={name}><Medal place={place} i={i} /><h3><span className="sr">{place} </span>{name}</h3><p>{where}</p></li>
               ))}
             </ul>
+            <figure className="team">
+              <img src={art("junction-team.webp")} alt={t.awards.team.alt} width="620" height="414" loading="lazy" />
+              <figcaption>{t.awards.team.caption}</figcaption>
+            </figure>
             <div className="shelf">
               <Sipu loop="win" />
               <div>

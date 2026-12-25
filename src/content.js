@@ -109,6 +109,7 @@ export const content = {
         ["3rd", "Hostinger main challenge", "Junction 2026, Finland"],
         ["1st", "HackaTeen national hackathon", "Mongolia, 2023"],
       ],
+      team: { caption: "Our winning team at Junction 2026", alt: "Four teammates with their arms around each other in front of the stage at Junction 2026" },
       moreTitle: "Also on the shelf",
       more: [
         ["4th place, National AI Hackathon", "2024"],
@@ -241,6 +242,7 @@ export const content = {
         ["3", "Hostinger үндсэн сорилт", "Junction 2026, Финланд"],
         ["1", "HackaTeen улсын хакатон", "Монгол, 2023"],
       ],
+      team: { caption: "Junction 2026-д түрүүлсэн манай баг", alt: "Junction 2026-ийн тайзны өмнө мөр мөрөө түшсэн дөрвөн багийн гишүүн" },
       moreTitle: "Мөн тавиур дээр",
       more: [
         ["Үндэсний AI хакатон, 4-р байр", "2024"],

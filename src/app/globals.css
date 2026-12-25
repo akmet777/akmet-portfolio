@@ -34,8 +34,24 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 .frame{position:relative;overflow:hidden;border-radius:26px;margin-bottom:10px;isolation:isolate}
 .frame::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 130px #17120f73;z-index:3}
 .inner{max-width:1200px;margin:auto;padding:clamp(48px,8vw,96px) clamp(18px,4vw,48px)}
-.iris{position:fixed;left:50%;top:50%;width:260vmax;height:260vmax;translate:-50% -50%;z-index:30;pointer-events:none;border-radius:50%;border:130vmax solid var(--ink);animation:iris 1s .15s cubic-bezier(.5,0,.3,1) both}
+.iris{position:fixed;left:50%;top:50%;width:260vmax;height:260vmax;translate:-50% -50%;z-index:30;pointer-events:none;border-radius:50%;border:130vmax solid var(--ink);animation:iris 1s 9s both}
+.open .iris{animation:iris-open 1s cubic-bezier(.5,0,.3,1) both}
+/* The first animation is a safety net: it opens the page if the script never runs. */
 @keyframes iris{to{border-width:0;visibility:hidden}}
+@keyframes iris-open{to{border-width:0;visibility:hidden}}
+/* Film leader, shown only when loading takes longer than a blink. */
+.leader{position:fixed;inset:0;z-index:31;display:grid;place-items:center;pointer-events:none;opacity:0;animation:leader .2s .35s forwards,leader-out .2s 8.8s forwards}
+.open .leader{animation:none;opacity:0;transition:opacity .15s}
+@keyframes leader{to{opacity:1}}
+@keyframes leader-out{to{opacity:0}}
+.leader::before,.leader::after{content:"";position:absolute;background:#fbf0d859}
+.leader::before{width:100%;height:3px}
+.leader::after{height:100%;width:3px}
+.leader i{position:relative;z-index:1;width:min(46vmin,260px);aspect-ratio:1;border-radius:50%;border:5px solid var(--cream);outline:3px solid var(--cream);outline-offset:9px;background:conic-gradient(var(--red) var(--turn),var(--gold) 0);animation:sweep 1.1s linear infinite}
+@property --turn{syntax:"<percentage>";inherits:false;initial-value:0%}
+@keyframes sweep{to{--turn:100%}}
+.fade{opacity:0;transition:opacity .45s}
+.fade.whole{opacity:1}
 
 .lettering,.sub,.plate h3,.lobby h3,.story h3,.medals h3,.poster-type{font-family:var(--toon);font-weight:400}
 .lettering{font-size:clamp(32px,5.2vw,58px);line-height:1.08;color:var(--cream);-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;text-shadow:.05em .1em 0 var(--ink),.09em .15em 0 var(--ink);text-wrap:balance}
@@ -88,7 +104,7 @@ h1 span+span{margin-left:.35em}
 .marquee::before{content:"";position:absolute;inset:6px;border-radius:12px;border:7px dotted #ffe9a8;animation:bulbs 3s ease-in-out infinite}
 @keyframes bulbs{50%{filter:brightness(.8)}}
 .feature{display:grid;grid-template-columns:1.55fr 1fr;border:6px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--cream);color:var(--ink)}
-.scene{position:relative;min-height:430px;background-size:cover;background-position:50% 100%;overflow:hidden;border-right:6px solid var(--ink)}
+.scene{position:relative;background-color:#7f7fb4;min-height:430px;background-size:cover;background-position:50% 100%;overflow:hidden;border-right:6px solid var(--ink)}
 .scene>*{position:absolute}
 .scene .logo{width:52%;left:24%;top:4%}
 .scene .sipu{width:36%;left:-2%;bottom:3%}
@@ -149,6 +165,9 @@ h1 span+span{margin-left:.35em}
 .about{background:var(--blue);color:var(--cream)}
 .bio{display:grid;grid-template-columns:380px minmax(0,1fr);gap:56px;align-items:center}
 .bio p{font-size:20px;max-width:36em;margin-top:18px}
+.team{width:min(100%,620px);margin:46px auto 44px;padding:12px 12px 0;background:var(--cream);color:var(--ink);border:5px solid var(--ink);border-radius:14px;box-shadow:7px 7px 0 var(--ink);rotate:-1.2deg}
+.team img{display:block;width:100%;height:auto;border:4px solid var(--ink);border-radius:6px;filter:sepia(.5) brightness(1.4)}
+.team figcaption{padding:10px 6px 12px;text-align:center;font-weight:700;font-size:1.15rem}
 .photo{border-radius:50%;overflow:hidden;border:7px solid var(--ink);box-shadow:0 0 0 12px var(--gold),0 0 0 18px var(--ink);margin:18px;background:#e7c27d}
 .photo img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;width:100%}
 .credits{margin-top:64px;padding:34px 28px;background:var(--ink);border-radius:14px}
@@ -212,5 +231,6 @@ footer{padding:16px;text-align:center;color:var(--cream);font-size:16px}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important}
-  .iris{display:none}
+  .iris,.leader{display:none}
+  .fade{transition:none}
 }
