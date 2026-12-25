@@ -113,7 +113,7 @@ export const content = {
       title: "Behind the cartoon",
       text: [
         "I'm from Ulaanbaatar and moved to Budapest in September 2026 to study at ELTE. I got my first developer job at 16, while I was still in high school.",
-        "At ELTE I started the UCF developer club, which had 6 members and 7 sessions in its first semester. Away from the keyboard I train kickboxing, sing and play piano by ear.",
+        "At ELTE I started the UCF developer club, which had 6 members and 7 sessions in its first semester. Away from the keyboard I train kickboxing.",
       ],
       portrait: "Temuulen, chin resting on one hand, smiling slightly",
       creditsTitle: "Cast and crew",
@@ -237,7 +237,7 @@ export const content = {
       title: "Хүүхэлдэйн цаана",
       text: [
         "Би Улаанбаатар хотоос гаралтай, 2026 оны 9-р сард ELTE-д суралцахаар Будапешт руу нүүсэн. Ахлах ангид байхдаа 16 настайдаа анхны хөгжүүлэгчийн ажилдаа орсон.",
-        "ELTE-д UCF хөгжүүлэгчдийн клубийг үүсгэсэн бөгөөд эхний улиралдаа 6 гишүүнтэй болж, 7 удаа хуралдсан. Чөлөөт цагаараа кикбоксоор хичээллэж, дуулж, төгөлдөр хуур сонсголоор тоглодог.",
+        "ELTE-д UCF хөгжүүлэгчдийн клубийг үүсгэсэн бөгөөд эхний улиралдаа 6 гишүүнтэй болж, 7 удаа хуралдсан. Чөлөөт цагаараа кикбоксоор хичээллэдэг.",
       ],
       portrait: "Тэмүүлэн эрүүгээ гараараа тулан бага зэрэг инээмсэглэж байна",
       creditsTitle: "Бүтээсэн баг",
