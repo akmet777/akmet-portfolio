@@ -93,7 +93,6 @@ export default function Site() {
             <div className="words">
               <h1 className="lettering"><span>{t.hero.first}</span> <span>{t.hero.last}</span></h1>
               <p className="role">{t.hero.role}</p>
-              <p className="lead">{t.hero.text}</p>
               <p className="row">
                 <a className="btn" href="#work">{t.hero.work}</a>
                 <a className="btn pale" href={`mailto:${links.email}`}>{t.hero.email}</a>
