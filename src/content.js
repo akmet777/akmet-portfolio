@@ -13,6 +13,7 @@ const urls = {
   shillCode: "https://github.com/JustinasLa/gemini-4-braincells",
   tanuPlay: "https://play.google.com/store/apps/details?id=com.tanu.tanujob",
   tanuIos: "https://apps.apple.com/us/app/tanu-job/id6808479236",
+  snapfall: "https://snapfall-game.vercel.app/",
   haskell: "https://github.com/akmet777/haskell-prep",
   tayo: "https://github.com/akmet0802/TayoAi",
   shop: "https://tsetseg-client.vercel.app/",
@@ -41,6 +42,15 @@ export const content = {
         tech: "Godot, GDScript, Krita",
         links: [["Play in the browser", urls.crunchPlay], ["See the code", urls.crunchCode]],
         alt: "Sipu, a cartoon student with a monitor for a head, runs from three bosses: a tree, a stack of books and a train.",
+      },
+      soon: {
+        badge: "Coming soon",
+        title: "Snapfall",
+        meta: "Android game and landing page",
+        text: "My next game, on its way to Google Play. Hold your thumb down and time slows while you slip through the gaps in a tower. Let go, and it all rewinds and replays at full speed, smashing every floor you passed. It has 60 towers, an endless mode and its own landing page.",
+        tech: "Godot, AdMob, HTML, CSS, JavaScript",
+        links: [["Visit the landing page", urls.snapfall]],
+        alt: "The Snapfall landing page: a nervous white ball with a green crown falls down an orange tower on a purple crayon background.",
       },
       posters: [
         {
@@ -165,6 +175,15 @@ export const content = {
         tech: "Godot, GDScript, Krita",
         links: [["Хөтчөөр тоглох", urls.crunchPlay], ["Кодыг үзэх", urls.crunchCode]],
         alt: "Дэлгэцэн толгойтой Сипү оюутан гурван боссоос зугтаж байна: мод, овоолсон ном, галт тэрэг.",
+      },
+      soon: {
+        badge: "Тун удахгүй",
+        title: "Snapfall",
+        meta: "Android тоглоом ба танилцуулга хуудас",
+        text: "Google Play дээр удахгүй гарах миний дараагийн тоглоом. Хуруугаа дарж байхад цаг удааширч, та цамхгийн завсраар шургана. Хуруугаа авмагц бүх зүйл буцаж, бүрэн хурдаар дахин тоглогдон, таны өнгөрсөн давхар бүрийг бутлана. 60 цамхаг, төгсгөлгүй горим, өөрийн гэсэн танилцуулга хуудастай.",
+        tech: "Godot, AdMob, HTML, CSS, JavaScript",
+        links: [["Танилцуулга хуудсыг үзэх", urls.snapfall]],
+        alt: "Snapfall-ын танилцуулга хуудас: ногоон титэмтэй цагаан бөмбөг улбар шар цамхгаар доош унаж байна.",
       },
       posters: [
         {

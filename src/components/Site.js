@@ -74,6 +74,7 @@ export default function Site() {
   const swap = () => saveLang(lang === "en" ? "mn" : "en");
 
   const f = t.work.feature;
+  const soon = t.work.soon;
   return (
     <div className="reel" lang={lang}>
       <div className="iris" aria-hidden="true" />
@@ -121,6 +122,23 @@ export default function Site() {
                 <p>{f.text}</p>
                 <p className="tech">{f.tech}</p>
                 <p className="row">{f.links.map(([label, url], i) => <Out key={url} className={i ? "btn pale" : "btn"} href={url}>{label}</Out>)}</p>
+              </div>
+            </article>
+
+            <article className="feature next">
+              <Out className="scene" href={soon.links[0][1]}>
+                <span className="window">
+                  <span className="bar">snapfall-game.vercel.app</span>
+                  <img src={art("snapfall-site.webp")} alt={soon.alt} width="1200" height="717" loading="lazy" />
+                </span>
+              </Out>
+              <div className="plate">
+                <p className="badge">{soon.badge}</p>
+                <h3>{soon.title}</h3>
+                <p className="meta">{soon.meta}</p>
+                <p>{soon.text}</p>
+                <p className="tech">{soon.tech}</p>
+                <p className="row">{soon.links.map(([label, url]) => <Out key={url} className="btn" href={url}>{label}</Out>)}</p>
               </div>
             </article>
 
