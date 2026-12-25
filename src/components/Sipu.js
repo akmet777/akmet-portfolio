@@ -1,61 +1,91 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { art } from "./art";
 
-// Each sheet is a 4 x 4 grid of 512 x 448 drawings from the game's Krita files.
-const LOOPS = { idle: "sipu-idle.webp", run: "sipu-run.webp", win: "sipu-win.webp" };
+// Drawings from the game's Krita files, 512 x 448 each, four to a row.
+const W = 512;
+const H = 448;
+const LOOPS = {
+  idle: { file: "sipu-idle.webp", frames: 32, fps: 18 },
+  run: { file: "sipu-run.webp", frames: 16, fps: 15 },
+  win: { file: "sipu-win.webp", frames: 32, fps: 15 },
+};
 // Frames in sipu-act.webp: 0-4 the screen powers on, 5-13 a full jump.
-const POWER_ON = [[0, 420], [1, 160], [0, 90], [1, 160], [2, 170], [3, 170], [4, 110]];
-const JUMP = [[5, 60], [6, 70], [7, 60], [8, 80], [9, 110], [10, 90], [11, 60], [12, 70], [13, 80]];
+const POWER_ON = [[0, 700], [1, 240], [2, 420], [3, 300], [4, 150]];
+const JUMP = [[5, 80], [6, 90], [7, 80], [8, 110], [9, 160], [10, 130], [11, 80], [12, 90], [13, 100]];
+const JUMP_MS = JUMP.reduce((sum, step) => sum + step[1], 0);
 
-const cell = (n) => `${((n % 4) / 3) * 100}% ${(Math.floor(n / 4) / 3) * 100}%`;
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export function Sipu({ loop = "idle", className = "" }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`sipu loop ${className}`}
-      style={{ backgroundImage: `url(${art(LOOPS[loop])})` }}
-    />
-  );
+// One clock draws one frame at a time, so the picture never slips between drawings.
+export function Sipu({ loop = "idle", className = "", action }) {
+  const canvas = useRef(null);
+
+  useEffect(() => {
+    const el = canvas.current;
+    const ctx = el.getContext("2d");
+    const { file, frames, fps } = LOOPS[loop];
+    const still = calm();
+    const load = (name) => Object.assign(new Image(), { src: art(name) });
+    let sheet = null;
+    let acts = null;
+    let raf = 0;
+    let shown = "";
+    let loopStart = null;
+
+    const draw = (img, n) => {
+      const key = `${img.src}#${n}`;
+      if (!img.complete || !img.naturalWidth || key === shown) return;
+      shown = key;
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(img, (n % 4) * W, Math.floor(n / 4) * H, W, H, 0, 0, W, H);
+    };
+
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick);
+      const act = action?.current;
+      if (act && !still) {
+        act.start ??= now;
+        let t = now - act.start;
+        const step = act.steps.find(([, ms]) => (t -= ms) < 0);
+        if (step) return draw(acts, step[0]);
+        action.current = null;
+        loopStart = now;
+      }
+      loopStart ??= now;
+      draw(sheet, still ? 0 : Math.floor(((now - loopStart) / 1000) * fps) % frames);
+    };
+
+    // Load and animate only while he is on screen.
+    const watcher = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (!entry.isIntersecting) return;
+      sheet ??= load(file);
+      if (action) acts ??= load("sipu-act.webp");
+      raf = requestAnimationFrame(tick);
+    }, { rootMargin: "200px" });
+    watcher.observe(el);
+    return () => { watcher.disconnect(); cancelAnimationFrame(raf); };
+  }, [loop, action]);
+
+  return <canvas ref={canvas} width={W} height={H} aria-hidden="true" className={`sipu ${className}`} />;
 }
 
 // The hero version powers on when the page opens and jumps when clicked.
 export function LiveSipu({ label }) {
-  const [frame, setFrame] = useState(0);
+  const action = useRef({ steps: POWER_ON });
   const [jumping, setJumping] = useState(false);
-  const timer = useRef(null);
-
-  const play = useCallback((steps) => {
-    clearTimeout(timer.current);
-    const next = (i) => {
-      if (i === steps.length) return setFrame(null);
-      setFrame(steps[i][0]);
-      timer.current = setTimeout(() => next(i + 1), steps[i][1]);
-    };
-    next(0);
-  }, []);
-
-  useEffect(() => {
-    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    play(calm ? [] : POWER_ON);
-    return () => clearTimeout(timer.current);
-  }, [play]);
 
   const jump = () => {
-    if (jumping) return;
+    if (jumping || calm()) return;
     setJumping(true);
-    play(JUMP);
-    setTimeout(() => setJumping(false), 680);
+    action.current = { steps: JUMP };
+    setTimeout(() => setJumping(false), JUMP_MS);
   };
 
   return (
     <button type="button" className={`live ${jumping ? "up" : ""}`} onClick={jump} aria-label={label}>
-      <span className="sipu loop" style={{ backgroundImage: `url(${art(LOOPS.idle)})`, opacity: frame === null ? 1 : 0 }} />
-      <span
-        className="sipu"
-        style={{ backgroundImage: `url(${art("sipu-act.webp")})`, backgroundPosition: cell(frame ?? 4), opacity: frame === null ? 0 : 1 }}
-      />
+      <Sipu action={action} />
     </button>
   );
 }

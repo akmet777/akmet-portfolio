@@ -34,8 +34,6 @@ a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 .frame{position:relative;overflow:hidden;border-radius:26px;margin-bottom:10px;isolation:isolate}
 .frame::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 130px #17120f73;z-index:3}
 .inner{max-width:1200px;margin:auto;padding:clamp(48px,8vw,96px) clamp(18px,4vw,48px)}
-.grain{position:fixed;inset:-110px;z-index:20;pointer-events:none;opacity:.1;animation:grain .5s steps(1) infinite}
-@keyframes grain{0%{translate:0 0}17%{translate:-60px 40px}34%{translate:50px -70px}50%{translate:-30px -40px}67%{translate:80px 60px}84%{translate:-90px 10px}}
 .iris{position:fixed;left:50%;top:50%;width:260vmax;height:260vmax;translate:-50% -50%;z-index:30;pointer-events:none;border-radius:50%;border:130vmax solid var(--ink);animation:iris 1s .15s cubic-bezier(.5,0,.3,1) both}
 @keyframes iris{to{border-width:0;visibility:hidden}}
 
@@ -64,16 +62,12 @@ nav a{flex:none;padding:10px 12px;font-weight:700;text-decoration:none}
 nav a:hover{color:var(--gold);text-decoration:underline}
 header button{flex:none;min-height:40px;padding:4px 14px;font:700 16px "Alegreya Sans",sans-serif;color:var(--ink);background:var(--gold);border:0;border-radius:12px;cursor:pointer}
 
-/* Sipu: 4 x 4 sprite sheets, 24 drawings a second like the game. */
-.sipu{display:block;aspect-ratio:512/448;background-size:400% 400%;background-repeat:no-repeat}
-.sipu.loop{animation:cx .1667s steps(4) infinite,cy .6667s steps(4) infinite}
-@keyframes cx{from{background-position-x:0}to{background-position-x:133.333%}}
-@keyframes cy{from{background-position-y:0}to{background-position-y:133.333%}}
+.sipu{display:block;width:100%;aspect-ratio:512/448}
 .mirror{scale:-1 1}
 
 .hero{background:var(--gold)}
 .hero .inner{display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:center;min-height:min(780px,calc(100svh - 66px));padding-block:40px}
-.rays{position:absolute;z-index:-1;width:260vmax;aspect-ratio:1;left:72%;top:52%;translate:-50% -50%;background:repeating-conic-gradient(var(--amber) 0 9deg,#0000 0 18deg);animation:spin 90s steps(1080) infinite}
+.rays{position:absolute;z-index:-1;width:260vmax;aspect-ratio:1;left:72%;top:52%;translate:-50% -50%;background:repeating-conic-gradient(var(--amber) 0 9deg,#0000 0 18deg);animation:spin 240s linear infinite}
 @keyframes spin{to{rotate:360deg}}
 .words{display:grid;gap:18px;justify-items:start}
 h1.lettering{font-size:clamp(44px,6.7vw,86px);line-height:.98;rotate:-3deg;margin-bottom:10px}
@@ -85,24 +79,24 @@ h1 span+span{margin-left:.35em}
 .disc{position:relative;width:100%;max-width:540px;margin:auto;aspect-ratio:1;border-radius:50%;background:var(--red);border:7px solid var(--ink);box-shadow:0 0 0 12px var(--cream),0 0 0 18px var(--ink)}
 .live{position:absolute;inset:auto -9% 3%;padding:0;border:0;background:none;cursor:pointer;aspect-ratio:512/448}
 .live::before{content:"";position:absolute;left:24%;right:22%;bottom:5%;height:6%;border-radius:50%;background:#6d1218}
-.live .sipu{position:absolute;inset:0}
-.live.up .sipu{animation-name:hop,cx,cy;animation:hop .68s cubic-bezier(.3,0,.7,1)}
+.live .sipu{position:absolute;inset:0;width:100%;height:100%}
+.live.up .sipu{animation:hop .92s ease-in-out}
 @keyframes hop{0%,18%,88%,to{translate:0 0}50%{translate:0 -13%}}
 
 .work{background:var(--teal);color:var(--cream)}
 .marquee{position:relative;width:fit-content;max-width:100%;margin:0 auto 48px;padding:26px 48px 30px;text-align:center;background:var(--red);border:6px solid var(--ink);border-radius:20px;box-shadow:0 10px 0 #0b363b}
-.marquee::before{content:"";position:absolute;inset:6px;border-radius:12px;border:7px dotted #ffe9a8;animation:bulbs .9s steps(2) infinite}
-@keyframes bulbs{50%{filter:brightness(.68)}}
+.marquee::before{content:"";position:absolute;inset:6px;border-radius:12px;border:7px dotted #ffe9a8;animation:bulbs 3s ease-in-out infinite}
+@keyframes bulbs{50%{filter:brightness(.8)}}
 .feature{display:grid;grid-template-columns:1.55fr 1fr;border:6px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--cream);color:var(--ink)}
 .scene{position:relative;min-height:430px;background-size:cover;background-position:50% 100%;overflow:hidden;border-right:6px solid var(--ink)}
 .scene>*{position:absolute}
 .scene .logo{width:52%;left:24%;top:4%}
 .scene .sipu{width:36%;left:-2%;bottom:3%}
-.boss{transform-origin:50% 100%;animation:squash .6s steps(5) infinite alternate}
-@keyframes squash{to{transform:scale(1.03,.955)}}
+.boss{transform-origin:50% 100%;animation:squash 1.5s ease-in-out infinite alternate}
+@keyframes squash{to{transform:scale(1.015,.975)}}
 .boss.stack{width:17%;left:33%;bottom:6%}
-.boss.queue{width:30%;left:48%;bottom:4%;animation-delay:-.2s}
-.boss.tree{width:24%;right:0;bottom:6%;animation-delay:-.4s}
+.boss.queue{width:30%;left:48%;bottom:4%;animation-delay:-.5s}
+.boss.tree{width:24%;right:0;bottom:6%;animation-delay:-1s}
 .plate{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px}
 .plate h3{font-size:28px;line-height:1.12}
 .lobby{display:grid;grid-template-columns:1fr 1fr;gap:40px 36px;margin:52px 0 60px}
@@ -111,9 +105,9 @@ h1 span+span{margin-left:.35em}
 .lobby h3{font-size:25px;line-height:1.15;color:var(--gold)}
 .poster{width:100%;display:block;border:6px solid var(--ink);border-radius:8px;outline:4px solid var(--gold);background:var(--ink);rotate:-1.2deg}
 .lobby article:nth-child(even) .poster{rotate:1.2deg}
-.bob{animation:bob .8s steps(6) infinite alternate}
-.bob.late{animation-delay:-.4s}
-@keyframes bob{to{transform:translateY(-6px)}}
+.bob{animation:bob 1.7s ease-in-out infinite alternate}
+.bob.late{animation-delay:-.9s}
+@keyframes bob{to{transform:translateY(-4px)}}
 .blink{animation:blink 4.3s infinite}
 @keyframes blink{0%,95%,to{transform:none}96%,98%{transform:scaleY(.08)}}
 .shorts{border-top:3px solid #ffffff40}

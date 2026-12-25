@@ -77,7 +77,6 @@ export default function Site() {
   return (
     <div className="reel" lang={lang}>
       <div className="iris" aria-hidden="true" />
-      <div className="grain" aria-hidden="true" style={{ backgroundImage: `url(${art("grain.png")})` }} />
 
       <header>
         <nav aria-label="Main">
