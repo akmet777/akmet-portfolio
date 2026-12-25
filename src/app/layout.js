@@ -1,38 +1,23 @@
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Providers from "./providers";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const title = "Temuulen Norovpel, full-stack and mobile developer";
+const description =
+  "Portfolio of Temuulen Norovpel, a full-stack and mobile developer and Computer Science student in Budapest, told as a 1930s cartoon.";
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// UPDATED: Added viewport and favicon configuration
 export const metadata = {
-  title: "Temuulen's Portfolio",
-  description: "Young and talented Full Stack developer.",
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-  },
-  icons: {
-    icon: '/favicon.png', // This sets the favicon using your logo.png in the public folder
-  },
+  metadataBase: new URL("https://akmet-portfolio.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, type: "website", images: ["/art/share.jpg"] },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport = { themeColor: "#17120f" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="mn">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Providers>{children}</Providers>
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   );
 }
